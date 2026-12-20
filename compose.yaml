@@ -24,6 +24,3 @@ services:
       HTTP_BACKLOG: ${HTTP_BACKLOG:-1024}
     volumes:
       - ./data:/data
-
-volumes:
-  server-logs:

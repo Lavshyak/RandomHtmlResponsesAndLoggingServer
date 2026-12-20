@@ -8,6 +8,10 @@
 #   .\docker-commands.ps1 run
 #   .\docker-commands.ps1 down
 #
+# Host-каталог ./data монтируется в контейнер как /data. На Linux/macOS перед
+# первым run выполните ./init.sh (в Git Bash/WSL), на Docker Desktop Windows
+# права обычно выставляются автоматически.
+#
 # Настройки (порт, ROOT_PATH, скорость /actual, имя образа и т.д.) берутся
 # из .env (см. .env.example) или из переменных окружения:
 #   $env:PORT = "9090"; .\docker-commands.ps1 run

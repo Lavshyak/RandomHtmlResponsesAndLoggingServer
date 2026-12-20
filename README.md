@@ -11,6 +11,14 @@ HTTP-сервер на Python (только стандартная библио�
 
 ### Docker Compose
 
+Перед первым запуском подготовьте host-каталог `./data` (он монтируется в контейнер как `/data` для SQLite):
+
+```bash
+./init.sh
+```
+
+Скрипт создаёт `./data`. Если запустить его от root/через `sudo`, каталог получает владельца `10001:10001` (пользователь контейнера). Без root `chown` недоступен, поэтому скрипт выставляет права `a+rwX` — контейнер всё равно сможет писать логи. `./docker-commands.sh run` вызывает `./init.sh` автоматически.
+
 ```bash
 docker compose up --build -d
 docker compose logs -f server
@@ -27,7 +35,7 @@ curl http://localhost:8080/hello/world -o /tmp/page.html
 curl -N http://localhost:8080/actual
 ```
 
-Логи лежат в SQLite внутри named volume `server-logs` по пути `/data/logs.sqlite3`.
+Логи лежат в SQLite в host-каталоге `./data` (внутри контейнера — `/data/logs.sqlite3`).
 
 ```bash
 docker compose exec server python - <<'PY'
@@ -43,7 +51,7 @@ for row in con.execute("""
 PY
 ```
 
-Остановка: `docker compose down` (данные в volume сохраняются; `docker compose down -v` удаляет и логи).
+Остановка: `docker compose down` (логи в `./data` сохраняются; удалить их можно вручную вместе с каталогом).
 
 Готовый набор команд через Docker Compose (сборка, сохранение/загрузка образа с диска, запуск):
 
@@ -74,8 +82,9 @@ powershell -ExecutionPolicy Bypass -File .\docker-commands.ps1 build
 ### Docker без Compose
 
 ```bash
+./init.sh
 docker build -t random-html-server .
-docker run --rm -p 8080:8080 -v random-html-logs:/data random-html-server
+docker run --rm -p 8080:8080 -v "$PWD/data:/data" random-html-server
 ```
 
 ### Локально
@@ -274,7 +283,10 @@ app/
   generator.py   # генераторы случайного и бесконечного HTML
   logstore.py    # SQLite-схема и запись логов
   server.py      # HTTP-обработчик, маршрутизация, логирование, rate limit
-tests/           # unittest-тесты
+tests/               # unittest-тесты
+init.sh              # подготовка ./data (права для контейнера 10001:10001)
+docker-commands.sh   # build/save/load/run/down через Docker Compose (bash)
+docker-commands.ps1  # то же для PowerShell
 Dockerfile
 compose.yaml
 .env.example

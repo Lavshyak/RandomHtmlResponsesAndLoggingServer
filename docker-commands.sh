@@ -8,6 +8,9 @@
 #   ./docker-commands.sh run
 #   ./docker-commands.sh down
 #
+# Перед первым run (и при проблемах с правами) выполните ./init.sh — он
+# подготовит host-каталог ./data для контейнерного пользователя 10001.
+#
 # Настройки (порт, ROOT_PATH, скорость /actual, имя образа и т.д.) берутся
 # из .env (см. .env.example) или из переменных окружения:
 #   PORT=9090 ./docker-commands.sh run
@@ -52,6 +55,10 @@ case "${1:-}" in
         docker load -i "$ARCHIVE"
         ;;
     run)
+        # Prepare ./data so the container user (10001) can write SQLite logs.
+        if [ -f ./init.sh ]; then
+            bash ./init.sh
+        fi
         docker compose up -d --no-build
         ;;
     down)
