@@ -1,0 +1,29 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: random-html-server:latest
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
+    environment:
+      HOST: 0.0.0.0
+      PORT: ${PORT:-8080}
+      ROOT_PATH: ${ROOT_PATH:-/}
+      DB_PATH: ${DB_PATH:-/data/logs.sqlite3}
+      ACTUAL_RATE_BYTES_PER_SEC: ${ACTUAL_RATE_BYTES_PER_SEC:-10240}
+      ACTUAL_CHUNK_BYTES: ${ACTUAL_CHUNK_BYTES:-1024}
+      RANDOM_MIN_BYTES: ${RANDOM_MIN_BYTES:-10240}
+      RANDOM_MAX_BYTES: ${RANDOM_MAX_BYTES:-1000000000}
+      RANDOM_SIZE_DISTRIBUTION: ${RANDOM_SIZE_DISTRIBUTION:-log}
+      RANDOM_CHUNK_BYTES: ${RANDOM_CHUNK_BYTES:-65536}
+      CONNECTION_TIMEOUT_SECONDS: ${CONNECTION_TIMEOUT_SECONDS:-30}
+      MAX_BODY_LOG_BYTES: ${MAX_BODY_LOG_BYTES:-1048576}
+      HTTP_BACKLOG: ${HTTP_BACKLOG:-1024}
+    volumes:
+      - server-logs:/data
+
+volumes:
+  server-logs:
