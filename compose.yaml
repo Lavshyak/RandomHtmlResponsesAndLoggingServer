@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: random-html-server:latest
+    image: ${IMAGE:-random-html-server:latest}
     init: true
     restart: unless-stopped
     ports:

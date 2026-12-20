@@ -45,6 +45,32 @@ PY
 
 Остановка: `docker compose down` (данные в volume сохраняются; `docker compose down -v` удаляет и логи).
 
+Готовый набор команд через Docker Compose (сборка, сохранение/загрузка образа с диска, запуск):
+
+```bash
+./docker-commands.sh build   # docker compose build
+./docker-commands.sh save    # docker save образа из compose.yaml в random-html-server.tar
+./docker-commands.sh load    # docker load -i random-html-server.tar
+./docker-commands.sh run     # docker compose up -d --no-build
+./docker-commands.sh down    # docker compose down
+```
+
+То же самое для Windows (PowerShell):
+
+```powershell
+.\docker-commands.ps1 build
+.\docker-commands.ps1 save
+.\docker-commands.ps1 load
+.\docker-commands.ps1 run
+.\docker-commands.ps1 down
+```
+
+Если PowerShell блокирует запуск локальных скриптов:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\docker-commands.ps1 build
+```
+
 ### Docker без Compose
 
 ```bash
