@@ -23,7 +23,7 @@ services:
       MAX_BODY_LOG_BYTES: ${MAX_BODY_LOG_BYTES:-1048576}
       HTTP_BACKLOG: ${HTTP_BACKLOG:-1024}
     volumes:
-      - server-logs:/data
+      - ./data:/data
 
 volumes:
   server-logs:
